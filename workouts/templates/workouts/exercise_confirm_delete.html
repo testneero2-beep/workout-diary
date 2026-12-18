@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить упражнение</title>
+</head>
+<body>
+    <h1>Удалить упражнение</h1>
+    <p>Удалить «{{ object.name }}»? Подходы с этим упражнением тоже удалятся.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Удалить</button>
+        <a href="{% url 'workouts:exercise_list' %}">Отмена</a>
+    </form>
+</body>
+</html>
