@@ -21,3 +21,24 @@
 |-----|--------|--------|
 | Росликов Владимир Андреевич | ЭУ-112 | [@testneero2-beep](https://github.com/testneero2-beep) |
 | Первушин Егор Евгеньевич | ЭУ-112 | [@mostotank-design](https://github.com/mostotank-design) |
+
+## Запуск проекта
+
+Нужен Python 3.12 или новее.
+
+```bash
+git clone https://github.com/testneero2-beep/workout-diary.git
+cd workout-diary
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+После запуска сайт будет доступен по адресу http://127.0.0.1:8000/.
