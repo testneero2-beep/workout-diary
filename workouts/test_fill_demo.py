@@ -24,3 +24,15 @@ class FillDemoTest(TestCase):
         call_command('fill_demo', '--clear', stdout=StringIO())
         self.assertEqual(Workout.objects.count(), 4)
         self.assertEqual(WorkoutSet.objects.count(), 10)
+
+    def test_reuses_first_duplicate_in_matching_group(self):
+        other = Exercise.objects.create(name='Жим лёжа', muscle_group='arms')
+        first = Exercise.objects.create(name='Жим лёжа', muscle_group='chest')
+        duplicate = Exercise.objects.create(name='Жим лёжа', muscle_group='chest')
+
+        call_command('fill_demo', stdout=StringIO())
+
+        self.assertEqual(Exercise.objects.filter(name='Жим лёжа').count(), 3)
+        self.assertEqual(first.sets.count(), 2)
+        self.assertFalse(other.sets.exists())
+        self.assertFalse(duplicate.sets.exists())
