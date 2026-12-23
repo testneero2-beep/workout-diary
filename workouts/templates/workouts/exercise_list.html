@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Упражнения</title>
+</head>
+<body>
+    <p><a href="{% url 'workouts:index' %}">На главную</a></p>
+    <h1>Упражнения</h1>
+    <p><a href="{% url 'workouts:exercise_add' %}">Добавить упражнение</a></p>
+
+    {% if exercises %}
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Название</th>
+                <th>Группа мышц</th>
+                <th>Описание</th>
+                <th></th>
+            </tr>
+            {% for exercise in exercises %}
+                <tr>
+                    <td>{{ exercise.name }}</td>
+                    <td>{{ exercise.get_muscle_group_display }}</td>
+                    <td>{{ exercise.description|default:"—" }}</td>
+                    <td>
+                        <a href="{% url 'workouts:exercise_edit' exercise.pk %}">Изменить</a>
+                        <a href="{% url 'workouts:exercise_delete' exercise.pk %}">Удалить</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Упражнений пока нет.</p>
+    {% endif %}
+</body>
+</html>
