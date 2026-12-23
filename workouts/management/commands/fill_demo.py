@@ -23,7 +23,10 @@ class Command(BaseCommand):
             ('Подтягивания', 'back'),
             ('Жим стоя', 'shoulders'),
         ]:
-            exercises[name], _ = Exercise.objects.get_or_create(name=name, defaults={'muscle_group': group})
+            exercise = Exercise.objects.filter(name=name, muscle_group=group).order_by('pk').first()
+            if exercise is None:
+                exercise = Exercise.objects.create(name=name, muscle_group=group)
+            exercises[name] = exercise
 
         # дни назад, название, подходы (упражнение, вес, повторения)
         workouts = [
